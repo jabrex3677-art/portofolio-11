@@ -1,0 +1,403 @@
+/* ==========================================================================
+   RESET & SYSTEM CONFIGURATION
+   ========================================================================== */
+:global(*) {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+:global(body) {
+  background-color: #0c0c0e;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+.portfolioContainer {
+  min-height: 100vh;
+  background-color: #0c0c0e;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: all 0.4s ease;
+}
+
+.bgGridOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: 40px 40px;
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.012) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ==========================================================================
+   🎬 INTRO / SPLASH SCREEN LAYER STYLE (DENGAN EFEK GERAK)
+   ========================================================================== */
+.introWrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #060608;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  overflow: hidden;
+  transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1), transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.introBgGrid {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-size: 55px 55px;
+  background-image: radial-gradient(rgba(255, 204, 0, 0.08) 1.5px, transparent 1.5px);
+}
+
+/* Garis Laser Menyapu Layar */
+.laserScanner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(to right, transparent, rgba(255, 204, 0, 0.3), transparent);
+  box-shadow: 0 0 15px #ffcc00;
+  z-index: 2;
+  pointer-events: none;
+  animation: scanMotion 6s linear infinite;
+}
+
+/* Wadah Partikel Mengambang */
+.particleContainer {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.particle {
+  position: absolute;
+  bottom: -20px;
+  background-color: #ffcc00;
+  border-radius: 50%;
+  opacity: 0;
+  filter: blur(1px);
+  animation: floatUp 8s infinite linear;
+}
+
+/* Variasi posisi, ukuran, dan kecepatan partikel */
+.particle:nth-child(1) { left: 15%; width: 5px; height: 5px; animation-duration: 7s; animation-delay: 0s; }
+.particle:nth-child(2) { left: 40%; width: 8px; height: 8px; animation-duration: 10s; animation-delay: 2s; }
+.particle:nth-child(3) { left: 70%; width: 4px; height: 4px; animation-duration: 6s; animation-delay: 4s; }
+.particle:nth-child(4) { left: 85%; width: 9px; height: 9px; animation-duration: 11s; animation-delay: 1s; }
+.particle:nth-child(5) { left: 25%; width: 6px; height: 6px; animation-duration: 8s; animation-delay: 5.5s; }
+
+.introContent {
+  text-align: center;
+  z-index: 10;
+  animation: introZoomIn 1s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.introSub {
+  font-size: 0.9rem;
+  letter-spacing: 5px;
+  color: rgba(255, 255, 255, 0.4);
+  margin-bottom: 15px;
+}
+
+.introTitle {
+  font-size: 3.5rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #fff;
+  margin-bottom: 20px;
+}
+.introTitle span {
+  color: #ffcc00;
+  text-shadow: 0 0 25px rgba(255, 204, 0, 0.5);
+}
+
+.introLine {
+  width: 80px;
+  height: 3px;
+  background-color: #ffcc00;
+  margin: 0 auto 40px auto;
+  box-shadow: 0 0 15px #ffcc00;
+}
+
+.btnEnter {
+  padding: 16px 45px;
+  background-color: transparent;
+  border: 2px solid #ffcc00;
+  color: #ffcc00;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(255, 204, 0, 0.1);
+  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+  animation: buttonPulse 2s infinite alternate; /* Tombol bernapas/glow */
+}
+.btnEnter:hover {
+  background-color: #ffcc00;
+  color: #0c0c0e;
+  box-shadow: 0 0 35px rgba(255, 204, 0, 0.6);
+  transform: scale(1.05);
+  animation-play-state: paused; /* Berhenti memancar jika diarahkan kursor */
+}
+
+.fadeOutIntro {
+  opacity: 0;
+  transform: scale(1.1);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   LIGHT MODE STYLES
+   ========================================================================== */
+.lightMode { background-color: #f5f5f7 !important; color: #1a1a1a !important; }
+.lightMode .bgGridOverlay { background-image: linear-gradient(to right, rgba(0, 0, 0, 0.02) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 0, 0, 0.02) 1px, transparent 1px); }
+.lightMode .navbar { background-color: rgba(255, 255, 255, 0.8); border-bottom: 1px solid rgba(0, 0, 0, 0.1); }
+.lightMode .logoLink { color: #1a1a1a; }
+.lightMode .navLinks a { color: #333; }
+.lightMode .navLinks a:hover { color: #ffcc00; }
+.lightMode .projectCard { background-color: #ffffff; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+.lightMode .projectCard h3 { color: #1a1a1a; }
+.lightMode .projectCard p { color: #666; }
+.lightMode .formCard, .lightMode .guestbookCard, .lightMode .guestItem { background-color: #ffffff; border-color: #e0e0e0; color: #1a1a1a; }
+.lightMode .formGroup input, .lightMode .formGroup textarea { background-color: #f9f9f9; border-color: #ccc; color: #1a1a1a; }
+.lightMode .innerContent { background-color: #ffffff; }
+.lightMode .skillsContainer { background-color: #ffffff; border-color: #e0e0e0; }
+.lightMode .skillName { color: #1a1a1a; }
+.lightMode .progressBarBackend { background-color: #e0e0e0; }
+.lightMode .statusBadge { background-color: rgba(0, 0, 0, 0.05); color: #444; border-color: rgba(0, 0, 0, 0.1); }
+.lightMode .btnSecondary { border-color: #333; color: #333; }
+.lightMode .btnSecondary:hover { background-color: #333; color: #fff; }
+
+/* ==========================================================================
+   NAVBAR ELEMENT & UTILS
+   ========================================================================== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 8%;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(12, 12, 14, 0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  animation: slideDown 0.6s ease-out;
+}
+.logoLink { text-decoration: none; color: #ffffff; }
+.logo { font-size: 1.8rem; font-weight: 800; letter-spacing: 1px; }
+.logo span { color: #ffcc00; text-shadow: 0 0 10px rgba(255, 204, 0, 0.5); }
+.navLinks { display: flex; align-items: center; gap: 30px; }
+.navLinks a { color: #bbb; text-decoration: none; font-weight: 500; font-size: 1.05rem; position: relative; transition: color 0.3s ease; }
+.navLinks a:hover { color: #ffcc00; }
+.navLinks a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 0; background-color: #ffcc00; transition: width 0.3s ease; }
+.navLinks a:hover::after { width: 100%; }
+
+.themeToggleBtn {
+  width: 35px;
+  height: 35px;
+  background-color: #ffffff;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.lightMode .themeToggleBtn { background-color: #1a1a1a; }
+
+.pageContent { flex: 1; display: flex; justify-content: center; align-items: center; padding: 40px 8%; z-index: 5; }
+
+/* ==========================================================================
+   🏠 HOME COMPONENT
+   ========================================================================== */
+.hero { display: flex; justify-content: space-between; align-items: center; gap: 50px; width: 100%; max-width: 1100px; }
+.heroText { text-align: left; max-width: 620px; }
+.statusBadge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; background-color: rgba(255, 204, 0, 0.06); border: 1px solid rgba(255, 204, 0, 0.15); border-radius: 20px; font-size: 0.85rem; font-weight: 600; color: #ffcc00; margin-bottom: 25px; }
+.statusDot { width: 8px; height: 8px; background-color: #00ff66; border-radius: 50%; box-shadow: 0 0 8px #00ff66; animation: pulseDot 1.5s infinite; }
+.greeting { font-size: 1.2rem; color: #ffcc00; font-weight: 600; margin-bottom: 5px; }
+.name { font-size: 3.8rem; font-weight: 800; line-height: 1.15; margin-bottom: 15px; letter-spacing: -0.5px; }
+.subGreeting { font-size: 1.9rem; font-weight: 600; margin-bottom: 35px; text-align: left; }
+.typingTxt { color: #ffcc00; font-weight: 700; border-right: 3px solid #ffcc00; padding-right: 5px; animation: blinkCursor 0.75s step-end infinite; }
+.actionButtonGroup { display: flex; gap: 15px; }
+
+.btnGet { padding: 14px 38px; background: linear-gradient(45deg, #ffcc00, #ff9900); color: #121212; border: none; border-radius: 30px; font-size: 1rem; font-weight: 700; cursor: pointer; box-shadow: 0 5px 15px rgba(255, 204, 0, 0.25); transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.btnGet:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 10px 25px rgba(255, 204, 0, 0.45); }
+.btnSecondary { padding: 14px 32px; background-color: transparent; color: #ffffff; border: 2px solid rgba(255, 255, 255, 0.15); border-radius: 30px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; }
+.btnSecondary:hover { background-color: rgba(255, 255, 255, 0.05); border-color: #ffcc00; color: #ffcc00; transform: translateY(-2px); }
+
+/* RADAR CIRCLE SYSTEM */
+.circleContainer { position: relative; width: 320px; height: 320px; display: flex; justify-content: center; align-items: center; animation: floatAnim 4s ease-in-out infinite; }
+.circleGlow { width: 260px; height: 260px; border-radius: 50%; border: 4px dashed #ffcc00; display: flex; justify-content: center; align-items: center; background: radial-gradient(circle, rgba(255, 204, 0, 0.15) 0%, transparent 70%); box-shadow: 0 0 30px rgba(255, 204, 0, 0.25); z-index: 3; animation: floatingTinggi 4s ease-in-out infinite; /* SEKARANG JADI NAIK TURUN */ }
+.innerContent { width: 220px; height: 220px; border-radius: 50%; background-color: #131316; border: 2px solid #ffcc00; display: flex; justify-content: center; align-items: center; box-shadow: inset 0 0 20px rgba(255, 204, 0, 0.3); transition: background-color 0.4s ease; }
+.avatarText { color: #ffcc00; font-size: 2.5rem; font-weight: 800; letter-spacing: 2px; text-shadow: 0 0 15px rgba(255, 204, 0, 0.5); }
+.pulseRing { position: absolute; width: 260px; height: 260px; border: 2px solid rgba(255, 204, 0, 0.4); border-radius: 50%; animation: pulseAnim 3s cubic-bezier(0.215, 0.610, 0.355, 1) infinite; z-index: 1; }
+.pulseRing2 { position: absolute; width: 260px; height: 260px; border: 1px solid rgba(255, 204, 0, 0.2); border-radius: 50%; animation: pulseAnim 3s cubic-bezier(0.215, 0.610, 0.355, 1) infinite; animation-delay: 1.5s; z-index: 2; }
+
+/* ==========================================================================
+   👤 ABOUT & SKILLS & PROJECTS & CONTACT SECTIONS
+   ========================================================================== */
+.aboutContainer { display: flex; align-items: center; gap: 60px; max-width: 1000px; width: 100%; }
+.boxGlow { width: 280px; height: 340px; border: 3px solid #ffcc00; border-radius: 20px; box-shadow: 0 0 25px rgba(255, 204, 0, 0.15); background-color: rgba(255, 204, 0, 0.02); display: flex; justify-content: center; align-items: center; animation: floatAnim 4s ease-in-out infinite alternate; }
+.aboutText { flex: 1; }
+.aboutDescription { font-size: 1.1rem; line-height: 1.8; color: #dddddd; text-align: left; }
+
+.sectionWrapper { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 1100px; }
+.sectionTitle { font-size: 2.5rem; font-weight: 800; margin-bottom: 10px; }
+.sectionLine { width: 80px; height: 4px; background-color: #ffcc00; border-radius: 2px; margin-bottom: 40px; box-shadow: 0 0 10px rgba(255, 204, 0, 0.5); }
+
+.skillsContainer { width: 100%; max-width: 900px; background-color: #16161a; padding: 35px; border-radius: 20px; border: 1px solid #252529; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); }
+.skillRow { margin-bottom: 25px; }
+.skillRow:last-child { margin-bottom: 0; }
+.skillInfo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.skillName { font-weight: 600; font-size: 1.05rem; color: #ffffff; letter-spacing: 0.5px; }
+.skillPercent { font-weight: 700; color: #ffcc00; }
+.progressBarBackend { width: 100%; height: 10px; background-color: #0c0c0e; border-radius: 10px; overflow: hidden; position: relative; }
+.progressBarFill { height: 100%; background: linear-gradient(90deg, #ff9900, #ffcc00); border-radius: 10px; box-shadow: 0 0 10px rgba(255, 204, 0, 0.4); width: 0; animation: fillLoad 1.5s cubic-bezier(0.1, 0.8, 0.3, 1) forwards; animation-delay: 0.2s; }
+
+.projectGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; width: 100%; }
+.projectCard {
+  background-color: #1a1a1a; /* Sesuaikan warna background card lamamu */
+  border: 1px solid #333;
+  border-radius: 15px;      /* Lengkungan sudut luar card */
+  overflow: hidden;         /* 👈 WAJIB ADA: Biar pojokan gambar ikut melengkung rapi */
+  padding: 0 !important;    /* 👈 WAJIB 0: Biar gambar full mentok ke atas dan kiri-kanan */
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+}
+
+/* Efek hover biar menyala kuning kayak di screenshot */
+.projectCard:hover {
+  transform: translateY(-5px);
+  border-color: #ffcc00;
+  box-shadow: 0 10px 20px rgba(255, 204, 0, 0.2);}
+.proyekInfo { padding: 30px; text-align: left; }
+.proyekInfo h3 { font-size: 1.4rem; margin-bottom: 12px; transition: color 0.3s ease; }
+.projectCard:hover .proyekInfo h3 { color: #ffcc00; }
+.proyekInfo p { color: #aaa; font-size: 0.98rem; line-height: 1.6; }
+
+.contactLayout { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; width: 100%; }
+.formCard, .guestbookCard { background-color: #16161a; padding: 30px; border-radius: 20px; border: 1px solid #252529; }
+.formGroup { margin-bottom: 20px; text-align: left; }
+.formGroup label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.95rem; }
+.formGroup input, .formGroup textarea { width: 100%; padding: 12px 15px; background-color: #0c0c0e; border: 1px solid #252529; border-radius: 8px; color: #fff; font-size: 1rem; transition: all 0.3s ease; }
+.formGroup input:focus, .formGroup textarea:focus { outline: none; border-color: #ffcc00; box-shadow: 0 0 10px rgba(255, 204, 0, 0.2); }
+.btnSubmit { width: 100%; padding: 14px; background-color: transparent; border: 2px solid #ffcc00; color: #ffcc00; font-weight: 700; font-size: 1rem; border-radius: 8px; cursor: pointer; transition: all 0.3s ease; }
+.btnSubmit:hover { background-color: #ffcc00; color: #121212; box-shadow: 0 5px 15px rgba(255, 204, 0, 0.2); }
+.guestList { max-height: 320px; overflow-y: auto; padding-right: 5px; }
+.guestItem { background-color: #0c0c0e; border: 1px solid #252529; padding: 15px; border-radius: 10px; margin-bottom: 15px; text-align: left; animation: slideInUp 0.4s ease-out; }
+
+/* ==========================================================================
+   🎬 ANIMATION CONTROLLERS (EFEK BARU BERGERAK)
+   ========================================================================== */
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(-105vh) rotate(360deg); opacity: 0; }
+}
+
+@keyframes scanMotion {
+  0% { top: 0%; opacity: 0; }
+  5% { opacity: 1; }
+  95% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+@keyframes buttonPulse {
+  0% { box-shadow: 0 0 10px rgba(255, 204, 0, 0.15); }
+  100% { box-shadow: 0 0 25px rgba(255, 204, 0, 0.45); }
+}
+
+.fadeInUp { animation: fadeInUpAnim 0.7s cubic-bezier(0.19, 1, 0.22, 1) forwards; }
+@keyframes fadeInUpAnim { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes floatAnim { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-15px); } }
+@keyframes rotateDashed { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes slideDown { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+@keyframes slideInUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes blinkCursor { from, to { border-color: transparent } 50% { border-color: #ffcc00; } }
+@keyframes fillLoad { to { width: var(--target-width); } }
+
+@keyframes introZoomIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes bgPulseIntro {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}
+@keyframes pulseDot {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 255, 102, 0.5); }
+  70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(0, 255, 102, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 255, 102, 0); }
+}
+
+/* Styling Kontainer Lingkaran Foto Baru */
+.circleGlowPremium {
+  width: 320px;         /* Ukuran lingkaran, bisa disesuaikan */
+  height: 320px;
+  background-color: #ffcc00; /* Warna dasar kuning penuh sesuai screenshot */
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end; /* Memastikan foto mulai dari bawah lingkaran */
+  overflow: hidden;      /* Memotong foto agar tetap bulat rapi */
+  position: relative;
+  box-shadow: 0 0 40px rgba(255, 204, 0, 0.6); /* Efek cahaya neon menyala kuning */
+  animation: floatingTinggi 4s ease-in-out infinite; /* Tetap naik turun halus */
+}
+
+/* Memastikan Foto Profil Pas di Dalam Lingkaran */
+.heroAvatarImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Biar gambar gak gepeng */
+  border-radius: 30%;
+  display: block;
+  transform: translate(40px, 35px); 
+
+}
+
+/* Responsive dikit biar aman di layar HP */
+@media (max-width: 768px) {
+  .circleGlowPremium {
+    width: 240px;
+    height: 240px;
+  }
+}
+
+/* Kondisi normal: Gambar di dalam kotak proyek otomatis blur halus */
+.projectCard img {
+  filter: blur(3px); 
+  transition: filter 0.3s ease, transform 0.3s ease; /* Biar pas ganti gak patah-patah */
+}
+
+/* Kondisi pas di-hover: Kotak didekati mouse, gambar langsung jernih & nge-zoom dikit */
+.projectCard:hover img {
+  filter: blur(0px); /* Blurnya hilang total */
+  transform: scale(1.05); /* Efek zoom estetik */
+}

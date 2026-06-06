@@ -1,0 +1,130 @@
+Reset Margin & Padding untuk layout
+.portfolio-container {
+  background-color: #1a1a1a;
+  color: #ffffff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* --- NAVBAR --- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 8%;
+  width: 100%;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.logo span {
+  color: #ffcc00;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #cccccc;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: #ffffff;
+}
+
+.nav-box {
+  width: 18px;
+  height: 18px;
+  background-color: #ffffff;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+/* --- HERO SECTION --- */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 8%;
+  flex: 1;
+  margin-top: 40px;
+}
+
+.hero-text {
+  max-width: 50%;
+}
+
+.greeting {
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+}
+
+.name {
+  font-size: 4.2rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  line-height: 1.1;
+}
+
+.sub-greeting {
+  font-size: 1.8rem;
+  margin-bottom: 35px;
+}
+
+.sub-greeting span {
+  color: #ffcc00;
+  font-weight: 600;
+}
+
+.btn-get {
+  background-color: #ffcc00;
+  color: #1a1a1a;
+  border: none;
+  padding: 14px 35px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-get:hover {
+  background-color: #e6b800;
+}
+
+/* --- IMAGE & GLOW EFFECT --- */
+.hero-image-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 45%;
+}
+
+.circle-glow {
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background-color: #ffcc00;
+  box-shadow: 0 0 60px 20px rgba(255, 204, 0, 0.35);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.profile-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
